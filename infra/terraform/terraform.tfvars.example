@@ -1,0 +1,22 @@
+aws_profile        = "edge-dev"
+vpc_id             = "vpc-xxxxxxxx"
+private_subnet_ids = ["subnet-aaaa", "subnet-bbbb"]
+alarm_emails       = ["sustentacao@exemplo.com"]
+
+app_env = {
+  LOG_LEVEL                     = "INFO"
+  SE_BASE_URL                   = "https://edge-test.softexpert.com"
+  SE_DRY_RUN                    = "true"
+  SE_CLASSIFICATION_ACTIVITY_ID = ""
+  SE_ACTION_SGS                 = ""
+  SE_ACTION_BF                  = ""
+  SE_ACTION_TP                  = ""
+  SE_ACTION_EXCEPTION           = ""
+  SE_FORM_ENTITY_ID             = ""
+  SE_LOG_ATTRIBUTE_ID           = ""
+  SGS_ENTITY_ID                 = ""
+  SGS_GRID_RELATIONSHIP_ID      = ""
+  SGS_ACTIVITY_ID               = ""
+  SGS_ACTION_RELIABLE           = ""
+  SGS_ACTION_UNRELIABLE         = ""
+}

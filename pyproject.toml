@@ -6,12 +6,19 @@ authors = [
     {name = "MateusLinhares-Dev",email = "mateuslinhares16@gmail.com"}
 ]
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.14,<4.0"
 dependencies = [
     "fastapi[standard] (>=0.168.1,<0.169.0)",
     "uvicorn (>=0.57.0,<0.58.0)",
     "pydantic-settings (>=2.16.4,<3.0.0)",
-    "pydantic (>=2.14.4,<3.0.0)"
+    "pydantic (>=2.14.4,<3.0.0)",
+    "anthropic[bedrock] (>=2.24.0,<3.0.0)",
+    "boto3 (>=1.45.6,<2.0.0)",
+    "mangum (>=0.22.0,<0.23.0)",
+    "redis (>=8.2.1,<9.0.0)",
+    "pdfplumber (>=0.11.11,<0.12.0)",
+    "pyjwt (>=2.15.1,<3.0.0)",
+    "httpx (>=0.29.0,<0.30.0)"
 ]
 
 [tool.poetry]
@@ -21,3 +28,31 @@ package-mode = false
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "taskipy (>=1.14.1,<2.0.0)",
+    "pytest (>=9.2.0,<10.0.0)"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.taskipy.tasks]
+redis = { cmd = "docker start idp-redis 2>/dev/null || docker run -d --name idp-redis -p 6379:6379 redis:7-alpine", help = "sobe o Redis local (Docker)" }
+dev = { cmd = "uvicorn src.idp_parser_edge.main:app --reload --port 8000", help = "API local com reload (só nesta máquina)" }
+serve = { cmd = "uvicorn src.idp_parser_edge.main:app --host 0.0.0.0 --port 8000", help = "API na rede local (acesso por http://SEU_IP:8000)" }
+tunnel = { cmd = "cloudflared tunnel --url http://localhost:8000", help = "URL https pública temporária para o SE Suite chamar sua máquina" }
+secret = { cmd = "python -c \"import secrets; print(secrets.token_urlsafe(48))\"", help = "gera um segredo (AUTH_SECRET e AUTH_ADMIN_SECRET)" }
+token = { cmd = "python -m scripts.get_token", help = "token do admin; ou: task token <client_id> <client_secret>" }
+consumer = { cmd = "python -m scripts.create_consumer", help = "cadastra um consumer e mostra client_id/client_secret: task consumer \"SE Suite\"" }
+sso = { cmd = "aws sso login --profile \"$(grep -E '^AWS_PROFILE=' .env | cut -d= -f2)\"", help = "login AWS SSO com o AWS_PROFILE do .env" }
+classify = { cmd = "python -m scripts.classify_file", help = "classifica um arquivo local no Bedrock: task classify arquivo.pdf" }
+sgs = { cmd = "python -m scripts.parse_sgs", help = "parser + validações SGS num PDF local: task sgs arquivo.pdf [--json]" }
+test = { cmd = "pytest -q", help = "testes (precisa do Redis local: task redis)" }
+package = { cmd = "python -m scripts.package_lambda", help = "gera build/lambda.zip para o Terraform" }
+tf_init = { cmd = "terraform -chdir=infra/terraform init", help = "terraform init" }
+tf_plan = { cmd = "terraform -chdir=infra/terraform plan", help = "terraform plan" }
+tf_apply = { cmd = "terraform -chdir=infra/terraform apply", help = "terraform apply (pede confirmação)" }
+deploy = { cmd = "task package && task tf_apply", help = "empacota e aplica o Terraform" }

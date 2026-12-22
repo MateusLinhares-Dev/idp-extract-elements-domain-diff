@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "source": "SGS report supplied by user and EDGE IDP Rev.01 field mapping",
+  "record_keys": [
+    "tank",
+    "data_referencia"
+  ],
+  "context_fields": [
+    "titulo",
+    "tank",
+    "data_referencia"
+  ],
+  "component_fields": [
+    "methane",
+    "ethane",
+    "propane",
+    "iso_butane",
+    "n_butane",
+    "iso_pentane",
+    "n_pentane",
+    "n_hexane",
+    "nitrogen",
+    "oxygen",
+    "carbon_dioxide"
+  ],
+  "fields": {
+    "methane": {
+      "label": "Methane",
+      "unit": "mol%",
+      "required_for_validation": true
+    },
+    "ethane": {
+      "label": "Ethane",
+      "unit": "mol%",
+      "required_for_validation": true
+    },
+    "propane": {
+      "label": "Propane",
+      "unit": "mol%",
+      "required_for_validation": true
+    },
+    "iso_butane": {
+      "label": "Iso Butane",
+      "unit": "mol%",
+      "required_for_validation": true
+    },
+    "n_butane": {
+      "label": "N-Butane",
+      "unit": "mol%",
+      "required_for_validation": true
+    },
+    "iso_pentane": {
+      "label": "Iso Pentane",
+      "unit": "mol%",
+      "required_for_validation": true
+    },
+    "n_pentane": {
+      "label": "N-Pentane",
+      "unit": "mol%",
+      "required_for_validation": true
+    },
+    "n_hexane": {
+      "label": "N-Hexane",
+      "unit": "mol%",
+      "required_for_validation": true
+    },
+    "nitrogen": {
+      "label": "Nitrogen",
+      "unit": "mol%",
+      "required_for_validation": true
+    },
+    "oxygen": {
+      "label": "Oxygen",
+      "unit": "mol%",
+      "required_for_validation": true
+    },
+    "carbon_dioxide": {
+      "label": "Carbon Dioxide",
+      "unit": "mol%",
+      "required_for_validation": true
+    },
+    "total": {
+      "label": "Total",
+      "unit": "mol%",
+      "required_for_validation": true
+    },
+    "ghv_mass": {
+      "label": "GHV Mass",
+      "unit": "kJ/kg",
+      "required_for_validation": true
+    },
+    "lng_density": {
+      "label": "LNG Density",
+      "unit": "kg/m3",
+      "required_for_validation": true
+    },
+    "lng_density_temperature": {
+      "label": "LNG Density",
+      "unit": "°C",
+      "source": "temperature in row unit annotation, shared by columns in same table",
+      "required_for_validation": true
+    },
+    "ghv_volume": {
+      "label": "GHV Volume",
+      "unit": "kJ/m3",
+      "required_for_validation": false
+    },
+    "wobbe_index": {
+      "label": "Wobbe Index",
+      "unit": "kJ/m3",
+      "required_for_validation": false
+    }
+  },
+  "number_format": {
+    "composition_and_total": {
+      "decimal_separator": ",",
+      "thousands_separator": "."
+    },
+    "ghv_mass_ghv_volume_wobbe_index": {
+      "decimal_separator": ",",
+      "thousands_separator": "."
+    },
+    "lng_density": {
+      "decimal_separator": ",",
+      "thousands_separator": "."
+    },
+    "lng_density_temperature": {
+      "decimal_separator": ".",
+      "thousands_separator": null
+    }
+  },
+  "date_format": "DD/MM/YYYY",
+  "missing_is_zero": false,
+  "summary_without_quality_metrics": "extract_available_fields_only; do not invent absent GHV or density",
+  "notes": [
+    "Preserve tank/date association and identify OBQ separately from daily columns.",
+    "Validate actual units and reference conditions; do not apply locale conversion indiscriminately.",
+    "Temperature is extracted from the LNG Density row annotation; not the 20/20 °C gas reference.",
+    "GHV Volume and Wobbe Index are extraction fields only for this validation scope."
+  ]
+}

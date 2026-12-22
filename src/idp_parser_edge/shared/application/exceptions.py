@@ -14,3 +14,23 @@ class NotFoundError(ApplicationError):
 
 class ForbiddenError(ApplicationError):
     pass
+
+
+class InvalidCredentialsError(ApplicationError):
+    pass
+
+
+class IdempotencyConflictError(ApplicationError):
+    pass
+
+
+class UnsupportedDocumentTypeError(ApplicationError):
+    pass
+
+
+class UnclassifiableDocumentError(ApplicationError):
+    pass
+
+
+class JobLockedError(ApplicationError):
+    pass

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "source": {
+    "standard": "ISO 6976:2016",
+    "tables": [
+      1,
+      3
+    ],
+    "url": "https://www.iso.org/standard/55842.html",
+    "table_reference_url": "https://www.normsplash.com/FreeDownload/175652572/DIN-EN-ISO-6976-2016-en.pdf",
+    "giignl_cross_reference": "GIIGNL 6th edition (2021), A-29, p. 164; example at 15 °C",
+    "giignl_url": "https://www.asap.nl/wp-content/uploads/2025/03/GIIGNL-custody-transfer-handbook-6th-edition-May-2021.pdf#page=164"
+  },
+  "units": {
+    "molecular_weight": "g/mol",
+    "gross_calorific_value": "kJ/mol"
+  },
+  "default_combustion_reference_temperature_c": 20,
+  "components": {
+    "methane": {
+      "formula": "CH4",
+      "molecular_weight": 16.04246,
+      "gross_calorific_value": {
+        "15": 891.51,
+        "20": 891.05
+      }
+    },
+    "ethane": {
+      "formula": "C2H6",
+      "molecular_weight": 30.06904,
+      "gross_calorific_value": {
+        "15": 1562.14,
+        "20": 1561.42
+      }
+    },
+    "propane": {
+      "formula": "C3H8",
+      "molecular_weight": 44.09562,
+      "gross_calorific_value": {
+        "15": 2221.1,
+        "20": 2220.13
+      }
+    },
+    "iso_butane": {
+      "formula": "iC4H10",
+      "molecular_weight": 58.1222,
+      "gross_calorific_value": {
+        "15": 2870.58,
+        "20": 2869.39
+      }
+    },
+    "n_butane": {
+      "formula": "nC4H10",
+      "molecular_weight": 58.1222,
+      "gross_calorific_value": {
+        "15": 2879.76,
+        "20": 2878.58
+      }
+    },
+    "iso_pentane": {
+      "formula": "iC5H12",
+      "molecular_weight": 72.14878,
+      "gross_calorific_value": {
+        "15": 3531.68,
+        "20": 3530.25
+      }
+    },
+    "n_pentane": {
+      "formula": "nC5H12",
+      "molecular_weight": 72.14878,
+      "gross_calorific_value": {
+        "15": 3538.6,
+        "20": 3537.19
+      }
+    },
+    "n_hexane": {
+      "formula": "nC6H14",
+      "molecular_weight": 86.17536,
+      "gross_calorific_value": {
+        "15": 4198.24,
+        "20": 4196.6
+      }
+    },
+    "nitrogen": {
+      "formula": "N2",
+      "molecular_weight": 28.0134,
+      "gross_calorific_value": {
+        "15": 0,
+        "20": 0
+      }
+    },
+    "oxygen": {
+      "formula": "O2",
+      "molecular_weight": 31.9988,
+      "gross_calorific_value": {
+        "15": 0,
+        "20": 0
+      }
+    },
+    "carbon_dioxide": {
+      "formula": "CO2",
+      "molecular_weight": 44.0095,
+      "gross_calorific_value": {
+        "15": 0,
+        "20": 0
+      }
+    }
+  }
+}

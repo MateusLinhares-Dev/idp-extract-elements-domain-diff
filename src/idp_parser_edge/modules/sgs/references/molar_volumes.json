@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "source": {
+    "table": "A-22",
+    "standard": "ISO 6578:2017",
+    "manual": "GIIGNL 6th edition (2021), p. 156; matches table provided by TRSP",
+    "url": "https://www.asap.nl/wp-content/uploads/2025/03/GIIGNL-custody-transfer-handbook-6th-edition-May-2021.pdf#page=156"
+  },
+  "unit": "L/mol",
+  "temperatures_k": [
+    106,
+    108,
+    110,
+    112,
+    114,
+    116,
+    118
+  ],
+  "interpolation": "linear",
+  "extrapolation_allowed": false,
+  "components": {
+    "methane": [
+      0.037234,
+      0.037481,
+      0.037735,
+      0.037995,
+      0.038262,
+      0.038536,
+      0.038817
+    ],
+    "ethane": [
+      0.047348,
+      0.047512,
+      0.047678,
+      0.047845,
+      0.048014,
+      0.048184,
+      0.048356
+    ],
+    "propane": [
+      0.061855,
+      0.062033,
+      0.062212,
+      0.062392,
+      0.062574,
+      0.062756,
+      0.062939
+    ],
+    "n_butane": [
+      0.076194,
+      0.076384,
+      0.076574,
+      0.076765,
+      0.076957,
+      0.07715,
+      0.077344
+    ],
+    "iso_butane": [
+      0.077637,
+      0.077836,
+      0.078035,
+      0.078236,
+      0.078438,
+      0.07864,
+      0.078844
+    ],
+    "n_pentane": [
+      0.090833,
+      0.091042,
+      0.091252,
+      0.091462,
+      0.091673,
+      0.091884,
+      0.092095
+    ],
+    "iso_pentane": [
+      0.090948,
+      0.091163,
+      0.091379,
+      0.091596,
+      0.091814,
+      0.092032,
+      0.092251
+    ],
+    "nitrogen": [
+      0.043002,
+      0.043963,
+      0.045031,
+      0.046231,
+      0.047602,
+      0.049179,
+      0.050885
+    ]
+  },
+  "component_volume_aliases": {
+    "n_hexane": "iso_pentane",
+    "oxygen": "nitrogen",
+    "carbon_dioxide": "nitrogen"
+  },
+  "alias_scope": "molar_volume_only",
+  "alias_basis": "A-22 footnote: use iso-pentane volume for n-hexane; nitrogen volume for CO2 and other inert gases (oxygen treated as non-fuel for this approximation; confirm if nonzero)."
+}

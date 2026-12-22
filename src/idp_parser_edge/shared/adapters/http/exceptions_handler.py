@@ -3,7 +3,7 @@ from fastapi.responses import JSONResponse
 from collections.abc import Awaitable, Callable
 
 from src.idp_parser_edge.shared.domain.exceptions import (DomainError, DomainValidatorError, BusinessRuleViolationError, ValueObjectValidationError, InvalidClassificationDescriptionError)
-from src.idp_parser_edge.shared.application.exceptions import ApplicationError, InvalidInputError, NotFoundError, ForbiddenError
+from src.idp_parser_edge.shared.application.exceptions import ApplicationError, InvalidInputError, NotFoundError, ForbiddenError, IdempotencyConflictError, InvalidCredentialsError
 
 
 type ExceptionHandler = Callable[[Request, Exception], Awaitable[JSONResponse]]
@@ -13,8 +13,10 @@ STATUS_CODE_BY_ERROR: dict[type[Exception], int] = {
     BusinessRuleViolationError: status.HTTP_409_CONFLICT,
     DomainError: status.HTTP_400_BAD_REQUEST,
     ForbiddenError: status.HTTP_403_FORBIDDEN,
+    InvalidCredentialsError: status.HTTP_401_UNAUTHORIZED,
     InvalidInputError: status.HTTP_400_BAD_REQUEST,
     NotFoundError: status.HTTP_404_NOT_FOUND,
+    IdempotencyConflictError: status.HTTP_409_CONFLICT,
     ApplicationError: status.HTTP_500_INTERNAL_SERVER_ERROR,
     ValueObjectValidationError: status.HTTP_422_UNPROCESSABLE_CONTENT,
     InvalidClassificationDescriptionError: status.HTTP_422_UNPROCESSABLE_CONTENT

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "reference_version": "sgs-2026-12-16-v1",
+  "approval_status": "pending_domain_homologation",
+  "max_relative_deviation_pct": 0.5,
+  "comparison": "less_than_or_equal",
+  "deviation_formula": "abs(calculated - extracted) / abs(extracted) * 100",
+  "checks": {
+    "composition": {
+      "compare_sum_to_extracted_total": true,
+      "compare_sum_to_expected_total": true,
+      "expected_total_mol_pct": 100,
+      "normalize_for_property_calculation_after_checks": true,
+      "preserve_raw_values": true
+    },
+    "ghv_mass": {
+      "reference_field": "ghv_mass",
+      "unit": "kJ/kg",
+      "combustion_reference_temperature_c": 20,
+      "conversion_kj_g_to_kj_kg": 1000
+    },
+    "lng_density": {
+      "reference_field": "lng_density",
+      "temperature_field": "lng_density_temperature",
+      "unit": "kg/m3",
+      "method": "revised_klosek_mckinley",
+      "reference_standard": "ISO 6578:2017",
+      "report_standard": "ISO 6578:2025",
+      "kelvin_offset": 273.15,
+      "nitrogen_correction_denominator": 0.0425,
+      "method_limits": {
+        "methane_min_mol_pct_exclusive": 60,
+        "total_butane_max_mol_pct_exclusive": 4,
+        "total_pentane_max_mol_pct_exclusive": 2,
+        "nitrogen_max_mol_pct_exclusive": 4,
+        "temperature_max_k_exclusive": 115
+      },
+      "reference_table_limits": {
+        "temperature_min_k_inclusive": 106,
+        "temperature_max_k_inclusive": 118,
+        "molecular_weight_min_g_mol_inclusive": 16,
+        "molecular_weight_max_g_mol_inclusive": 20
+      },
+      "allow_extrapolation": false
+    }
+  },
+  "invalid_input": {
+    "missing_component": "manual_review",
+    "unknown_component": "manual_review",
+    "negative_component": "manual_review",
+    "component_above_100_mol_pct": "manual_review",
+    "non_finite_number": "manual_review",
+    "missing_or_nonpositive_reference": "manual_review",
+    "missing_temperature": "manual_review",
+    "out_of_method_or_table_range": "manual_review",
+    "nonpositive_corrected_molar_volume": "manual_review",
+    "zero_is_valid_component_value": true
+  },
+  "routing": {
+    "all_checks_pass": "manual_confirmation",
+    "any_check_fails_or_not_evaluable": "manual_review",
+    "automatic_reprocessing_on_business_inconsistency": false
+  }
+}

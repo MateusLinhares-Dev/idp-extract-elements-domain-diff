@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "source": {
+    "table": "A-23",
+    "standard": "ISO 6578:2017",
+    "manual": "GIIGNL 6th edition (2021), p. 157",
+    "url": "https://www.asap.nl/wp-content/uploads/2025/03/GIIGNL-custody-transfer-handbook-6th-edition-May-2021.pdf#page=157"
+  },
+  "factor": "k1",
+  "unit": "L/mol",
+  "table_values_multiplier": 1000,
+  "temperatures_k": [
+    105,
+    110,
+    115,
+    120
+  ],
+  "molecular_weights_g_mol": [
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "interpolation": "bilinear",
+  "extrapolation_allowed": false,
+  "values": [
+    [
+      -0.007,
+      -0.008,
+      -0.009,
+      -0.01
+    ],
+    [
+      0.165,
+      0.18,
+      0.22,
+      0.25
+    ],
+    [
+      0.34,
+      0.375,
+      0.44,
+      0.5
+    ],
+    [
+      0.475,
+      0.535,
+      0.61,
+      0.695
+    ],
+    [
+      0.635,
+      0.725,
+      0.81,
+      0.92
+    ]
+  ],
+  "value_conversion": "actual_factor_L_per_mol = interpolated_table_value / table_values_multiplier"
+}
