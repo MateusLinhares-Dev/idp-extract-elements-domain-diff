@@ -22,6 +22,8 @@ from src.idp_parser_edge.shared.application.use_cases.process_job import Process
 from src.idp_parser_edge.shared.config import get_settings
 from src.idp_parser_edge.shared.domain.document import DocumentType
 
+from src.idp_parser_edge.modules.tp.dep import build_tp_strategy
+
 
 @cache
 def get_redis() -> Redis:
@@ -74,7 +76,10 @@ def get_process_use_case() -> ProcessClassificationJobUseCase:
             effort=settings.bedrock_effort,
         ),
 
-        strategies={DocumentType.SGS: build_sgs_strategy(se_api, dry_run=settings.se_dry_run)},
+        strategies={
+            DocumentType.SGS: build_sgs_strategy(se_api, dry_run=settings.se_dry_run),
+            DocumentType.TP: build_tp_strategy(se_api, dry_run=settings.se_dry_run),
+            },
         workflow=SeSuiteWorkflowGateway(se_api, settings),
     )
 

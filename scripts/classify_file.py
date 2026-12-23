@@ -9,7 +9,7 @@ from src.idp_parser_edge.shared.domain.document import DocumentFile
 
 async def main() -> None:
     if len(sys.argv) < 2:
-        sys.exit(__doc__)
+        sys.exit("Aponte onde está o sample para extração, exemplo: /samples/arquivo.pdf")
     path = Path(sys.argv[1])
     settings = get_settings()
     classifier = BedrockDocumentClassifier(
